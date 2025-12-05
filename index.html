@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Capstone — Registration</title>
+  <style>
+    :root{
+      --bg: #F7FAFC;
+      --card: #ffffff;
+      --primary: #0f6fc6; /* blue */
+      --primary-600: #0c5aa3;
+      --muted: #6b7280;
+      --danger: #e0245e;
+      --success: #16a34a;
+      --radius: 12px;
+      --glass: rgba(255,255,255,0.7);
+      --max-width: 820px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;line-height:1.4;color:#0f172a}
+    body{
+      background: linear-gradient(180deg,var(--bg),#eef6ff);
+      display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+
+    .wrap{
+      width:100%;max-width:var(--max-width);display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;
+    }
+
+    /* left panel */
+    .panel{
+      background:linear-gradient(180deg,var(--card),#fbfdff);
+      border-radius:var(--radius);padding:28px;box-shadow:0 8px 30px rgba(15,23,42,0.08);
+    }
+
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;background:var(--primary);border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700}
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+
+    h2{color:var(--primary);margin-top:18px;margin-bottom:10px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    form{display:grid;gap:12px}
+    .row{display:flex;gap:12px}
+    .field{display:flex;flex-direction:column}
+    label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,select{
+      padding:10px 12px;border-radius:8px;border:1px solid #e6eef8;background:transparent;outline:none;font-size:14px
+    }
+    input:focus{box-shadow:0 6px 18px rgba(15,111,198,0.08);border-color:var(--primary)}
+
+    .small{font-size:12px;color:var(--muted)}
+
+    .password-row{display:flex;gap:8px;align-items:center}
+    .toggle-btn{background:transparent;border:1px solid #e7eefb;padding:6px;border-radius:8px;cursor:pointer}
+
+    .strength{
+      height:8px;border-radius:6px;background:#eee;overflow:hidden;margin-top:6px
+    }
+    .strength > i{display:block;height:100%;width:0%;transition:width 220ms ease}
+    .strength.low > i{width:30%;background:#f43f5e}
+    .strength.med > i{width:60%;background:#f59e0b}
+    .strength.high > i{width:100%;background:var(--success)}
+
+    .note{font-size:13px;color:var(--muted)}
+
+    .actions{display:flex;gap:12px;align-items:center;margin-top:8px}
+    .btn{
+      padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600
+    }
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-outline{background:transparent;border:1px solid #dbeafe;color:var(--primary)}
+
+    .message{font-size:13px;margin-top:8px}
+    .message.success{color:var(--success)}
+    .message.error{color:var(--danger)}
+
+    /* right side preview/card */
+    .info{
+      background:linear-gradient(180deg, rgba(15,111,198,0.06), rgba(15,111,198,0.02));padding:22px;border-radius:12px;display:flex;flex-direction:column;gap:12px
+    }
+    .info h3{margin:0;color:var(--primary)}
+    .info p{margin:0;color:var(--muted)}
+
+    footer{font-size:12px;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:880px){
+      .wrap{grid-template-columns:1fr;}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="panel">
+      <div class="brand">
+        <div class="logo">CT</div>
+        <div>
+          <h1>Capstone Tracker</h1>
+          <p>Project registration for your capstone — secure & simple</p>
+        </div>
+      </div>
+
+      <h2>Create an account</h2>
+      <p class="lead">Use your institute email. Passwords must be at least 8 characters and include a number.</p>
+
+      <form id="regForm" novalidate>
+        <div class="row">
+          <div class="field" style="flex:1">
+            <label for="first">First name</label>
+            <input id="first" name="first" type="text" autocomplete="given-name" required />
+            <span class="small" id="firstError" aria-live="polite"></span>
+          </div>
+
+          <div class="field" style="flex:1">
+            <label for="last">Last name</label>
+            <input id="last" name="last" type="text" autocomplete="family-name" required />
+            <span class="small" id="lastError" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email (institutional preferred)</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@college.edu" />
+          <span class="small" id="emailError" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="role">Role</label>
+          <select id="role" name="role" aria-label="role">
+            <option value="student">Student</option>
+            <option value="mentor">Mentor</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-row">
+            <input id="password" name="password" type="password" placeholder="Minimum 8 characters" style="flex:1" required aria-describedby="pwdHelp" />
+            <button type="button" id="togglePwd" class="toggle-btn" aria-label="Show password">Show</button>
+          </div>
+          <div id="pwdHelp" class="small">Include letters and numbers for better strength.</div>
+          <div id="strength" class="strength" aria-hidden="true"><i></i></div>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input id="confirm" name="confirm" type="password" required />
+          <span class="small" id="confirmError" aria-live="polite"></span>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Sign up</button>
+          <button type="button" id="saveLocal" class="btn btn-outline">Save locally</button>
+        </div>
+
+        <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+      </form>
+
+      <footer style="margin-top:18px">By creating an account you agree to our <a href="#">terms</a> & <a href="#">privacy</a>.</footer>
+    </div>
+
+    <aside class="info">
+      <h3>Why this form?</h3>
+      <p>Built for capstone projects — lightweight validation, accessibility, and a simple path to integrate with an API.</p>
+
+      <h3>Integration tips</h3>
+      <p class="small">Replace the commented fetch call in the JS with your backend endpoint (POST /api/register). Use HTTPS and server-side validation as well.</p>
+
+      <h3>Preview</h3>
+      <p class="small">Try: first/last, an institutional email, and a strong password to see the strength meter and success message.</p>
+    </aside>
+
+  </div>
+
+  <script>
+    // Utility validators
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const pwdScore = (pwd) => {
+      let score = 0;
+      if(pwd.length >= 8) score += 1;
+      if(/[A-Z]/.test(pwd)) score += 1;
+      if(/[0-9]/.test(pwd)) score += 1;
+      if(/[^A-Za-z0-9]/.test(pwd)) score += 1;
+      return score; // 0-4
+    }
+
+    const form = document.getElementById('regForm');
+    const emailInp = document.getElementById('email');
+    const pwdInp = document.getElementById('password');
+    const confInp = document.getElementById('confirm');
+    const strengthEl = document.getElementById('strength');
+    const toggleBtn = document.getElementById('togglePwd');
+    const msg = document.getElementById('formMessage');
+
+    // Show / hide password
+    toggleBtn.addEventListener('click', ()=>{
+      const t = pwdInp.type === 'password' ? 'text' : 'password';
+      pwdInp.type = t; confInp.type = t; toggleBtn.textContent = t === 'text' ? 'Hide' : 'Show';
+    });
+
+    // Strength meter
+    pwdInp.addEventListener('input', ()=>{
+      const s = pwdScore(pwdInp.value);
+      strengthEl.classList.remove('low','med','high');
+      if(pwdInp.value.length === 0){ strengthEl.querySelector('i').style.width = '0%'; return }
+      if(s <= 1) strengthEl.classList.add('low');
+      else if(s <= 3) strengthEl.classList.add('med');
+      else strengthEl.classList.add('high');
+    });
+
+    // Inline validation helpers
+    function showError(id, text){ document.getElementById(id).textContent = text }
+    function clearErrors(){ ['firstError','lastError','emailError','confirmError'].forEach(id => showError(id,'')) }
+
+    // Save locally (useful during development)
+    document.getElementById('saveLocal').addEventListener('click', ()=>{
+      const data = {
+        first: document.getElementById('first').value.trim(),
+        last: document.getElementById('last').value.trim(),
+        email: emailInp.value.trim(),
+        role: document.getElementById('role').value
+      };
+      localStorage.setItem('capstone_registration', JSON.stringify(data));
+      msg.className = 'message success'; msg.textContent = 'Saved locally — good for testing.';
+    });
+
+    // Submit
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault(); clearErrors(); msg.textContent = '';
+
+      const first = document.getElementById('first').value.trim();
+      const last = document.getElementById('last').value.trim();
+      const email = emailInp.value.trim();
+      const pwd = pwdInp.value;
+      const conf = confInp.value;
+      let hasErr = false;
+
+      if(!first){ showError('firstError','First name is required'); hasErr = true }
+      if(!last){ showError('lastError','Last name is required'); hasErr = true }
+      if(!email || !emailRegex.test(email)){ showError('emailError','Enter a valid email'); hasErr = true }
+      if(pwd.length < 8){ showError('confirmError','Password must be 8+ characters'); hasErr = true }
+      if(pwd !== conf){ showError('confirmError','Passwords do not match'); hasErr = true }
+
+      if(hasErr){ msg.className = 'message error'; msg.textContent = 'Please fix the fields above.'; return }
+
+      // Prepare payload
+      const payload = {first,last,email,role:document.getElementById('role').value};
+
+      // Example fetch call — replace URL with your backend endpoint and enable on server
+      /*
+      try{
+        const res = await fetch('/api/register',{
+          method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,password:pwd})
+        });
+        const body = await res.json();
+        if(!res.ok) throw new Error(body.message || 'Registration failed');
+        msg.className = 'message success'; msg.textContent = 'Account created successfully.';
+      }catch(err){
+        msg.className = 'message error'; msg.textContent = err.message;
+      }
+      */
+
+      // For capstone/demo: simulate success and save user to localStorage (don't do in production)
+      const demoUser = {...payload, createdAt:new Date().toISOString()};
+      localStorage.setItem('capstone_user_demo', JSON.stringify(demoUser));
+      msg.className = 'message success'; msg.textContent = 'Registration simulated (demo). Replace with backend fetch for real signup.';
+
+      // Reset sensitive fields
+      pwdInp.value = confInp.value = '';
+      strengthEl.classList.remove('low','med','high');
+    });
+
+    // Prefill from local storage when available
+    window.addEventListener('load', ()=>{
+      try{
+        const saved = JSON.parse(localStorage.getItem('capstone_registration'));
+        if(saved){ document.getElementById('first').value = saved.first||''; document.getElementById('last').value = saved.last||''; document.getElementById('email').value = saved.email||''; document.getElementById('role').value = saved.role||'student' }
+      }catch(e){/* ignore */}
+    });
+  </script>
+</body>
+</html>
